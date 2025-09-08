@@ -2,5 +2,7 @@ package org.firstinspires.ftc.teamcode.Common;
 
 public interface ImuInterface {
 
-    void resetYaw();
+    void reset();
+    double getYaw();
+    void logStatus();
 }

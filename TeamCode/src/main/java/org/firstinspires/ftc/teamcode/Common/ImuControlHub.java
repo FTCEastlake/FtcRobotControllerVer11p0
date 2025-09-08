@@ -7,6 +7,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.ImuOrientationOnRobot;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 public class ImuControlHub implements ImuInterface {
@@ -41,11 +44,21 @@ public class ImuControlHub implements ImuInterface {
     }
 
     @Override
-    public void resetYaw() {
+    public void reset() {
         _imu.resetYaw();
     }
 
-    public YawPitchRollAngles getRobotYawPitchRollAngles() {
-        return _imu.getRobotYawPitchRollAngles();
+//    public YawPitchRollAngles getRobotYawPitchRollAngles() {
+//        return _imu.getRobotYawPitchRollAngles();
+//    }
+
+    @Override
+    public double getYaw() {
+        return _imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+    }
+
+    @Override
+    public void logStatus() {
+        // Nothing to log right now.
     }
 }

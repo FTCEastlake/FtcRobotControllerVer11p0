@@ -79,7 +79,7 @@ public class BurrritoBotsTeleOp extends LinearOpMode {
             // If you press the start button, then you reset the Yaw to be zero from the way
             // the robot is currently pointing
             if (gamepad1.start) {
-                _drive.resetYaw();
+                _drive.reset();
             }
 
             // This will allow you to update the max speed on the fly through FTC dashboard

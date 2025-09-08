@@ -20,7 +20,8 @@ public class MecanumDriveNormal {
     private LinearOpMode _opMode;
     private HardwareMap _hardwareMap;
     private ParameterLogger _logger;
-    private ImuControlHub _imu;
+    //private ImuControlHub _imu;
+    private ImuPinpoint _imu;
 
     // Declare motors
     private DcMotor _frontLeft = null;
@@ -34,7 +35,8 @@ public class MecanumDriveNormal {
         _opMode = opMode;
         _hardwareMap = opMode.hardwareMap;
         _logger = logger;
-        _imu = new ImuControlHub(hubOrientation, _opMode, _logger);
+        //_imu = new ImuControlHub(hubOrientation, _opMode, _logger);
+        _imu = new ImuPinpoint(_opMode, _logger, true);
 
         init(shouldResetYaw);
     }
@@ -46,8 +48,9 @@ public class MecanumDriveNormal {
         double r = Math.hypot(right, forward);
 
         // Second, rotate angle by the angle the robot is pointing
-        theta = AngleUnit.normalizeRadians(theta -
-                _imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+        //theta = AngleUnit.normalizeRadians(theta - _imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+        theta = AngleUnit.normalizeRadians(theta - _imu.getYaw());
+        _imu.logStatus();
 
         // Third, convert back to cartesian
         double newForward = r * Math.sin(theta);
@@ -99,16 +102,16 @@ public class MecanumDriveNormal {
         _backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
 
         if (shouldResetYaw)
-            resetYaw();
+            reset();
 
     }
 
-    public void resetYaw() {
+    public void reset() {
         // This button choice was made so that it is hard to hit on accident,
         // it can be freely changed based on preference.
         // The equivalent button is start on Xbox-style controllers.
-        _imu.resetYaw();
-        _logger.updateStatus("IMU reset yaw");
+        _imu.reset();
+        _logger.updateStatus("IMU reset");
         _logger.updateAll();
     }
 
